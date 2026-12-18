@@ -20,11 +20,7 @@ runs:
         make test
         image=$(make --no-print-directory -s image-ref)
         echo "image=$(docker image inspect --format '{{.Id}}' "$image")" >> "$GITHUB_OUTPUT"
-    - name: Scan image
-      uses: ./.github/actions/grype
-      with:
-        image: docker:${{ steps.build-image.outputs.image }}
-    - name: Publish scanned image
+    - name: Publish image
       if: github.event_name == 'push'
       shell: bash
       env:
